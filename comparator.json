@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QueryLiftingWilliamsAndSoS.bs_le_depth",
+    "QueryLiftingWilliamsAndSoS.protocol_rank_bound",
+    "QueryLiftingWilliamsAndSoS.fooling_set_le_rectRank",
+    "QueryLiftingWilliamsAndSoS.gadget_lift",
+    "QueryLiftingWilliamsAndSoS.neq2_or_concrete_gadget_lift",
+    "QueryLiftingWilliamsAndSoS.k31_constant_zero_bit_gadget_lift_rejected",
+    "QueryLiftingWilliamsAndSoS.sym_eval_poly_int_exact",
+    "QueryLiftingWilliamsAndSoS.sym_eval_correct",
+    "QueryLiftingWilliamsAndSoS.compile_capp",
+    "QueryLiftingWilliamsAndSoS.compiler_nonvacuous",
+    "QueryLiftingWilliamsAndSoS.k32_exponential_blowup_compiler_rejected",
+    "QueryLiftingWilliamsAndSoS.fast_sat_compiler_does_not_force_largeness",
+    "QueryLiftingWilliamsAndSoS.gram_ldlt_certifies_sos_square_nonneg",
+    "QueryLiftingWilliamsAndSoS.pseudoExpect_sos_refutation_impossible",
+    "QueryLiftingWilliamsAndSoS.parity_xor2_degree2_sos_and_negative_pivot_witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

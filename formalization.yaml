@@ -1,0 +1,183 @@
+version: v0.4
+project:
+  name: "Query-to-Communication Gadget Lifting, Williams ACC0-to-Polynomial CAPP Compiler, Barrier Separation, and Sum-of-Squares Pseudo-Expectation Soundness"
+  description: >-
+    Zero-Mathlib, choice-free pure-Init Lean 4.36.0 formalization proving fifteen unconditional
+    theorems with 0 sorrys (outside Challenge.lean stubs), 0 Classical.choice, 0 native_decide,
+    and 0 Nat.sub ([propext, Quot.sound] only), verified across 7 independent Lean 4 kernels
+    (lean, leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron):
+    query-to-communication gadget lifting and rectangle-rank / fooling-set bounds, Williams'
+    SymPlus-to-multilinear-polynomial CAPP compiler and constructive Razborov-Rudich non-largeness
+    barrier separation, and denominator-cleared LDL^T Sum-of-Squares pseudo-expectation soundness.
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - cs.CC
+  - cs.LO
+  msc2020:
+  - '68Q17'
+  - '68Q11'
+  - '03F20'
+  - '68V20'
+sources:
+- title: "Nonuniform ACC Circuit Lower Bounds"
+  authors:
+  - Ryan Williams
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1145/2559903
+  location: "Journal of the ACM 61(1) (2014), Article 2, 1-32"
+  note: >-
+    Establishes the algorithmic method reducing ACC^0 circuit lower bounds against NEXP to
+    non-trivial Circuit-SAT / CAPP algorithms via symmetric-plus-AND (SymPlus) polynomial
+    compilation.
+- title: "Natural Proofs"
+  authors:
+  - Alexander A. Razborov
+  - Steven Rudich
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1006/jcss.1997.1494
+  location: "Journal of Computer and System Sciences 55(1) (1997), 24-35"
+  note: >-
+    Defines the constructivity, 1/q-largeness, and C-usefulness conditions of the Natural Proofs
+    barrier separated constructively from FastSATCompiler premises in Pillar B.
+- title: "Query-to-Communication Lifting for BPP"
+  authors:
+  - Mika Göös
+  - Toniann Pitassi
+  - Thomas Watson
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1137/17M115339X
+  location: "SIAM Journal on Computing 49(4) (2020), FOCS17-441-FOCS17-483"
+  note: >-
+    Develops deterministic and randomized query-to-communication simulation lifting transferring
+    decision-tree query depth lower bounds to communication complexity lower bounds.
+- title: "Random 3-SAT and the Stereotype of Sum-of-Squares Lower Bounds"
+  authors:
+  - Dima Grigoriev
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1016/S0304-3975(00)00157-2
+  location: "Theoretical Computer Science 259(1-2) (2001), 613-622"
+  note: >-
+    Establishes linear-degree Positivstellensatz / Sum-of-Squares refutation lower bounds for
+    XOR / Tseitin parity systems via pseudo-expectation functionals.
+status:
+  scope: >-
+    Complete choice-free pure-Init Lean 4.36.0 proofs of all fifteen theorems declared in
+    comparator.json (0 sorrys in Solution.lean, 0 Classical.choice, 0 native_decide, 0 Nat.sub).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, choice-free pure-Init Lean 4.36.0 proofs were
+      synthesized and verified across all 7 independent Lean 4 kernels alongside Audit.lean and
+      external file-level negative-mutation rejection checks (K31, K32, K34).
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Williams (2014), Razborov-Rudich (1997), Goos-Pitassi-Watson
+    (2017/2020), and Grigoriev (2001), with compile-time Audit.lean verification and 7-kernel replay receipts.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: QueryLiftingWilliamsAndSoS
+  statements:
+  - source: "Block sensitivity is bounded above by deterministic decision-tree query depth"
+    lean: QueryLiftingWilliamsAndSoS.bs_le_depth
+    module: Solution
+    status: proved
+    note: "Proves blockSensitivity f <= depth t for every exact decision tree computing f."
+  - source: "Communication protocol leaf decomposition bounds monochromatic rectangle rank by 2^(cost P)"
+    lean: QueryLiftingWilliamsAndSoS.protocol_rank_bound
+    module: Solution
+    status: proved
+    note: "Proves rectRank M <= 2^(cost P) for any exact deterministic protocol P."
+  - source: "Monochromatic fooling sets lower-bound rectangle rank, with tight 4x4 block-equality witness"
+    lean: QueryLiftingWilliamsAndSoS.fooling_set_le_rectRank
+    module: Solution
+    status: proved
+    note: "Proves fooling-set cardinality lower bound and exact rectRank blockEqMatrix = 4."
+  - source: "Query-to-communication gadget lifting theorem via certified protocol-to-tree simulation"
+    lean: QueryLiftingWilliamsAndSoS.gadget_lift
+    module: Solution
+    status: proved
+    note: "Proves queryDepth f * H.scale <= cost P for every SimulationCert f g P H."
+  - source: "Concrete inhabited 2-bit NEQ_2 gadget lifting over OR_n (cost >= 2*n)"
+    lean: QueryLiftingWilliamsAndSoS.neq2_or_concrete_gadget_lift
+    module: Solution
+    status: proved
+    note: "Proves queryDepth(OR_n) = n and exhibits inhabited SimulationCert forcing cost P >= 2*n."
+  - source: "K31 negative boundary theorem: constant 0-bit gadget lifting is impossible on non-constant f"
+    lean: QueryLiftingWilliamsAndSoS.k31_constant_zero_bit_gadget_lift_rejected
+    module: Solution
+    status: proved
+    note: "Proves scale >= 1 on SimulationCert and rejects 0-bit constant gadgets on non-constant f."
+  - source: "Exact integer multilinear polynomial evaluation of SymPlus circuits on {0,1}^n"
+    lean: QueryLiftingWilliamsAndSoS.sym_eval_poly_int_exact
+    module: Solution
+    status: proved
+    note: "Proves evalPolyInt (compileSymPoly c) x = symCoeff c (andTermsCount c x) via idempotence."
+  - source: "Boolean evaluation soundness of the SymPlus-to-multilinear-polynomial compiler"
+    lean: QueryLiftingWilliamsAndSoS.sym_eval_correct
+    module: Solution
+    status: proved
+    note: "Proves evalPoly (compilePoly c) x = evalSym c x on all Boolean assignments."
+  - source: "Quantitative Williams FastSATCompiler-to-CAPP resource-savings transfer"
+    lean: QueryLiftingWilliamsAndSoS.compile_capp
+    module: Solution
+    status: proved
+    note: "Extracts an exact CAPPWitness with totalCost < bruteForceBudget from FastSATCompiler."
+  - source: "Non-vacuity of CertifiedWilliamsFrame with strict sub-brute-force CAPP cost"
+    lean: QueryLiftingWilliamsAndSoS.compiler_nonvacuous
+    module: Solution
+    status: proved
+    note: "Exhibits an explicit 5-variable majority-of-ANDs CertifiedWilliamsFrame with cost 14 < 32."
+  - source: "K32 negative boundary theorem: exponential-blowup compilation violates CAPP savings"
+    lean: QueryLiftingWilliamsAndSoS.k32_exponential_blowup_compiler_rejected
+    module: Solution
+    status: proved
+    note: "Proves compileOverhead >= bruteForceBudget refutes FastSATCompiler savings."
+  - source: "Meta-complexity barrier separator: FastSATCompiler premises do not force Razborov-Rudich largeness"
+    lean: QueryLiftingWilliamsAndSoS.fast_sat_compiler_does_not_force_largeness
+    module: Solution
+    status: proved
+    note: "Constructs an explicit FastSATCompiler + sparse truth-table predicate useful against SymPlus yet not 1/16-large."
+  - source: "Denominator-cleared integer LDL^T Gram certificate guarantees nonnegative SoS square expectation"
+    lean: QueryLiftingWilliamsAndSoS.gram_ldlt_certifies_sos_square_nonneg
+    module: Solution
+    status: proved
+    note: "Proves dGram * E~[q^2] = sum_k D_k * (L^T c)_k^2 >= 0 without floating-point or rational division."
+  - source: "Choice-free Sum-of-Squares / Positivstellensatz pseudo-expectation refutation impossibility"
+    lean: QueryLiftingWilliamsAndSoS.pseudoExpect_sos_refutation_impossible
+    module: Solution
+    status: proved
+    note: "Proves E~[1] = d0 > 0, E~[q_j^2] >= 0, and E~[m_i f_i] = 0 block any SoS refutation of -1."
+  - source: "Concrete 3-spin XOR-2 degree-2 SoS lower bound and K34 negative-pivot falsifier"
+    lean: QueryLiftingWilliamsAndSoS.parity_xor2_degree2_sos_and_negative_pivot_witness
+    module: Solution
+    status: proved
+    note: "Exhibits valid 3-spin XOR-2 degree-2 pseudo-expectation blocking SoS refutations and rejects negative LDL^T pivot D_3 = -15."
+acknowledgements: >-
+  Lean 4, Comparator, Ryan Williams, Alexander Razborov, Steven Rudich, Mika Goos, Toniann Pitassi,
+  Thomas Watson, and Dima Grigoriev.
